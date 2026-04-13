@@ -1,19 +1,17 @@
 ﻿using System;
-using System.Collections.Specialized;
-using System.Web;
 
 namespace Supabase.Storage.Extensions
 {
-	public static class TransformOptionsExtension
+	internal static class TransformOptionsExtension
 	{
         /// <summary>
-        /// Transforms options into a NameValueCollecto to be used with a <see cref="UriBuilder"/>
+        /// Transforms options into a query-string collection.
         /// </summary>
         /// <param name="transform"></param>
         /// <returns></returns>
-        public static NameValueCollection ToQueryCollection(this TransformOptions transform)
+        internal static QueryStringCollection ToQueryCollection(this TransformOptions transform)
         {
-            var query = HttpUtility.ParseQueryString(string.Empty);
+            var query = QueryStringCollection.Parse(null);
 
             if (transform.Width != null)
                 query.Add("width", transform.Width.ToString());
@@ -33,4 +31,3 @@ namespace Supabase.Storage.Extensions
         }
     }
 }
-

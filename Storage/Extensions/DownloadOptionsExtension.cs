@@ -1,18 +1,15 @@
-using System.Collections.Specialized;
-using System.Web;
-
 namespace Supabase.Storage.Extensions
 {
-    public static class DownloadOptionsExtension
+    internal static class DownloadOptionsExtension
     {
         /// <summary>
-        /// Transforms options into a NameValueCollection to be used with a <see cref="UriBuilder"/>
+        /// Transforms options into a query-string collection.
         /// </summary>
         /// <param name="download"></param>
         /// <returns></returns>
-        public static NameValueCollection ToQueryCollection(this DownloadOptions download)
+        internal static QueryStringCollection ToQueryCollection(this DownloadOptions download)
         {
-            var query = HttpUtility.ParseQueryString(string.Empty);
+            var query = QueryStringCollection.Parse(null);
 
             if (download.FileName == null)
             {

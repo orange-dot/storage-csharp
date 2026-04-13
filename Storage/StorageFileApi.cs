@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Collections.Specialized;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Web;
 using BirdMessenger.Collections;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
@@ -61,7 +59,7 @@ namespace Supabase.Storage
             DownloadOptions? downloadOptions = null
         )
         {
-            var queryParams = HttpUtility.ParseQueryString(string.Empty);
+            var queryParams = QueryStringCollection.Parse(null);
 
             if (downloadOptions != null)
                 queryParams.Add(downloadOptions.ToQueryCollection());
@@ -660,7 +658,7 @@ namespace Supabase.Storage
                 );
 
             var generatedUri = new Uri($"{Url}{response.Url}");
-            var query = HttpUtility.ParseQueryString(generatedUri.Query);
+            var query = QueryStringCollection.Parse(generatedUri.Query);
             var token = query["token"];
 
             return new UploadSignedUrl(generatedUri, token, supabasePath);
@@ -904,4 +902,3 @@ namespace Supabase.Storage
         private string GetFinalPath(string path) => $"{BucketId}/{path}";
     }
 }
-

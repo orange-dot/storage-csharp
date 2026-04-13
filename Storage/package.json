@@ -1,0 +1,16 @@
+{
+  "name": "com.orange-dot.supabase.storage",
+  "version": "0.1.0",
+  "displayName": "Orange Dot Supabase Storage",
+  "description": "Portable Storage client package for the Orange Dot Supabase Unity prototype.",
+  "unity": "2022.3",
+  "dependencies": {
+    "com.orange-dot.supabase.core": "0.1.0",
+    "com.orange-dot.vendor.birdmessenger": "3.1.4",
+    "com.orange-dot.vendor.mimemapping": "3.0.1",
+    "com.unity.nuget.newtonsoft-json": "3.2.1"
+  },
+  "author": {
+    "name": "Orange Dot"
+  }
+}

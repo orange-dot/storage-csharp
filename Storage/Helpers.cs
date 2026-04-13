@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web;
 using Newtonsoft.Json;
 using System.Runtime.CompilerServices;
 using Supabase.Storage.Exceptions;
@@ -61,7 +60,7 @@ namespace Supabase.Storage
 		public static async Task<HttpResponseMessage> MakeRequest(HttpMethod method, string url, object? data = null, Dictionary<string, string>? headers = null, CancellationToken cancellationToken = default)
 		{
 			var builder = new UriBuilder(url);
-			var query = HttpUtility.ParseQueryString(builder.Query);
+			var query = QueryStringCollection.Parse(builder.Query);
 
 			if (data != null && method != HttpMethod.Get)
 			{
